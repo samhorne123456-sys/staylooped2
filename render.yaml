@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: staylooped-email-backend
+    env: docker
+    plan: free
+    dockerContext: ./backend
+    dockerfilePath: ./backend/Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: TZ
+        value: Europe/Oslo
